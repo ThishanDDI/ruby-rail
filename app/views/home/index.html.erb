@@ -1,0 +1,111 @@
+<% content_for :title, "Home" %>
+
+<div class="min-h-screen bg-gray-50">
+
+  <%# Navbar %>
+  <nav class="bg-white shadow-sm border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <span class="text-2xl font-extrabold text-indigo-700 tracking-tight">Blog</span>
+        <div class="flex items-center gap-4">
+          <span class="text-sm text-gray-500">
+            Hello, <span class="font-semibold text-gray-800"><%= current_user.name %></span>
+          </span>
+          <%= button_to "Sign Out", logout_path, method: :delete,
+              class: "text-sm bg-indigo-600 hover:bg-indigo-700 text-white font-medium
+                      px-4 py-2 rounded-lg transition focus:outline-none focus:ring-2
+                      focus:ring-indigo-500 focus:ring-offset-2 cursor-pointer" %>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <%# Hero welcome banner %>
+  <div class="bg-gradient-to-r from-indigo-600 to-indigo-500 text-white py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center gap-6">
+
+        <%# Avatar with initials %>
+        <div class="w-20 h-20 rounded-full bg-white/20 ring-4 ring-white/40 flex items-center justify-center shrink-0">
+          <span class="text-3xl font-extrabold text-white">
+            <%= current_user.name.split.map(&:first).first(2).join.upcase %>
+          </span>
+        </div>
+
+        <%# Name + email info %>
+        <div class="text-center sm:text-left">
+          <p class="text-indigo-200 text-sm font-medium uppercase tracking-widest mb-1">Welcome back</p>
+          <h2 class="text-3xl font-extrabold tracking-tight leading-tight">
+            <%= current_user.name %>
+          </h2>
+          <div class="mt-2 inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5">
+            <svg class="w-4 h-4 text-indigo-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <span class="text-sm font-medium text-white"><%= current_user.email %></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <%# Main content %>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <%# Stats row %>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex items-center gap-4">
+        <div class="bg-indigo-100 text-indigo-600 rounded-xl p-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v10a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-gray-900">0</p>
+          <p class="text-sm text-gray-500">Posts</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex items-center gap-4">
+        <div class="bg-green-100 text-green-600 rounded-xl p-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-3 3v-3z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-gray-900">0</p>
+          <p class="text-sm text-gray-500">Comments</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 flex items-center gap-4">
+        <div class="bg-purple-100 text-purple-600 rounded-xl p-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-gray-900">0</p>
+          <p class="text-sm text-gray-500">Views</p>
+        </div>
+      </div>
+    </div>
+
+    <%# Empty state / CTA %>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+      <div class="mx-auto w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-gray-800 mb-2">No posts yet</h3>
+      <p class="text-gray-500 text-sm mb-6">Start writing your first blog post and share it with the world.</p>
+      <button class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition">
+        Write your first post
+      </button>
+    </div>
+
+  </div>
+</div>
